@@ -8,9 +8,18 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <!-- Preload Hero Image for faster LCP -->
+    <link rel="preload" as="image" href="WhatsApp Image 2025-08-21 at 15.15.01_5e20a36c.jpg" fetchpriority="high">
+
     <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Lora:ital,wght@0,400;0,600;1,400&display=swap"
-        rel="stylesheet">
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Lora:ital,wght@0,400;1,400&display=swap"
+        rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript>
+        <link
+            href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Lora:ital,wght@0,400;1,400&display=swap"
+            rel="stylesheet">
+    </noscript>
 
     <style>
         /* --- CSS VARIABLES (The "Wellness/Calm" Palette) --- */
@@ -30,8 +39,8 @@
             /* Pale Lavender background */
             --accent-gradient: linear-gradient(135deg, #F3E5F5 0%, #E1BEE7 100%);
 
-            --font-heading: 'Lora', serif;
-            --font-body: 'Inter', sans-serif;
+            --font-heading: 'Lora', Georgia, serif;
+            --font-body: 'Inter', system-ui, -apple-system, sans-serif;
 
             --radius-card: 24px;
             /* Soft, app-like rounded corners */
@@ -464,7 +473,8 @@
 
             <div class="hero-image-wrapper">
                 <div class="hero-bg-blob"></div>
-                <img src="WhatsApp Image 2025-08-21 at 15.15.01_5e20a36c.jpg" alt="Sushma Deepak Naik">
+                <img src="WhatsApp Image 2025-08-21 at 15.15.01_5e20a36c.jpg" alt="Sushma Deepak Naik"
+                    fetchpriority="high" decoding="async">
             </div>
         </div>
     </section>
