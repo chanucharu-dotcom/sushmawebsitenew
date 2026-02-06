@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sushma Deepak Naik | Educator & Coach</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Lora:ital,wght@0,400;0,600;1,400&display=swap"
+        rel="stylesheet">
+
+    <style>
+        /* --- CSS VARIABLES (The "Wellness/Calm" Palette) --- */
+        :root {
+            /* Palette: Soft Lavenders & Deep Purple Text */
+            --bg-body: #F9F9FB;
+            /* Very soft cool grey/white */
+            --bg-card: #FFFFFF;
+
+            --text-main: #2E2E3A;
+            /* Soft Black */
+            --text-accent: #673AB7;
+            /* Medium Purple for highlights */
+            --text-light: #5E5E6E;
+
+            --accent-soft: #EDE7F6;
+            /* Pale Lavender background */
+            --accent-gradient: linear-gradient(135deg, #F3E5F5 0%, #E1BEE7 100%);
+
+            --font-heading: 'Lora', serif;
+            --font-body: 'Inter', sans-serif;
+
+            --radius-card: 24px;
+            /* Soft, app-like rounded corners */
+            --shadow-card: 0 10px 40px -10px rgba(103, 58, 183, 0.1);
+            /* Soft purple shadow */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4 {
+            font-family: var(--font-heading);
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        p {
+            color: var(--text-light);
+            font-weight: 300;
+        }
+
+        a {
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        /* --- UTILITIES --- */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Button: Soft & Pill Shaped */
+        .btn {
+            display: inline-block;
+            background-color: var(--text-accent);
+            color: #fff;
+            padding: 14px 32px;
+            border-radius: 50px;
+            font-family: var(--font-body);
+            font-weight: 500;
+            font-size: 0.95rem;
+            box-shadow: 0 4px 15px rgba(103, 58, 183, 0.2);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(103, 58, 183, 0.3);
+            background-color: #512DA8;
+        }
+
+        section {
+            padding: 100px 0;
+        }
+
+        /* --- NAV --- */
+        nav {
+            padding: 30px 0;
+        }
+
+        nav .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: var(--font-heading);
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .nav-cta {
+            font-family: var(--font-body);
+            font-weight: 500;
+            color: var(--text-accent);
+            border-bottom: 1px solid transparent;
+        }
+
+        .nav-cta:hover {
+            border-bottom: 1px solid var(--text-accent);
+        }
+
+        /* --- HERO (Asymmetrical, Message Dominant) --- */
+        .hero {
+            padding: 60px 0 100px 0;
+            position: relative;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.4fr 0.8fr;
+            /* Text is wider (Message Dominant) */
+            gap: 60px;
+            align-items: center;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            line-height: 1.15;
+            margin-bottom: 24px;
+            color: #2a2a2a;
+        }
+
+        .hero-content h1 span {
+            color: var(--text-accent);
+            font-style: italic;
+            /* Lora italic looks very elegant */
+        }
+
+        .hero-content p {
+            font-size: 1.25rem;
+            margin-bottom: 40px;
+            max-width: 90%;
+            line-height: 1.7;
+        }
+
+        /* The Image is secondary, rounded, and soft */
+        .hero-image-wrapper {
+            position: relative;
+        }
+
+        .hero-image-wrapper img {
+            width: 100%;
+            border-radius: 200px 200px 20px 20px;
+            /* Arch shape */
+            box-shadow: var(--shadow-card);
+        }
+
+        .hero-bg-blob {
+            position: absolute;
+            top: -20px;
+            right: -20px;
+            width: 100%;
+            height: 100%;
+            background: var(--accent-soft);
+            border-radius: 200px 200px 20px 20px;
+            z-index: -1;
+        }
+
+        /* --- CREDENTIALS (Soft Bar) --- */
+        .creds-bar {
+            margin-top: -40px;
+            margin-bottom: 60px;
+        }
+
+        .creds-container {
+            background: white;
+            padding: 24px 40px;
+            border-radius: 20px;
+            box-shadow: var(--shadow-card);
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .cred-item {
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-accent);
+        }
+
+        /* --- SERVICES (Cards & Scanner View) --- */
+        .services {
+            background-color: var(--accent-soft);
+            border-radius: 60px 60px 0 0;
+            /* Soft transition */
+        }
+
+        .section-header {
+            max-width: 600px;
+            margin-bottom: 60px;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background: var(--bg-card);
+            padding: 40px;
+            border-radius: var(--radius-card);
+            box-shadow: var(--shadow-card);
+            transition: transform 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+        }
+
+        /* A subtle purple accent line on the left of cards */
+        .service-card::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 6px;
+            background: var(--accent-gradient);
+        }
+
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+
+        .service-card .subtitle {
+            display: block;
+            font-family: var(--font-body);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            color: var(--text-accent);
+            margin-bottom: 20px;
+            letter-spacing: 1px;
+        }
+
+        .service-card ul {
+            list-style: none;
+            margin-top: 20px;
+        }
+
+        .service-card li {
+            margin-bottom: 12px;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .service-card li::before {
+            content: "•";
+            color: var(--text-accent);
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        /* --- ABOUT (Asymmetrical) --- */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 0.8fr 1.2fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .about-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .stat-card {
+            background: var(--bg-card);
+            padding: 30px;
+            border-radius: var(--radius-card);
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+            border: 1px solid #f0f0f0;
+        }
+
+        .stat-card h4 {
+            font-size: 2rem;
+            color: var(--text-accent);
+            margin-bottom: 5px;
+        }
+
+        .stat-card span {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .about-text h2 {
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+        }
+
+        .about-text p {
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+
+        /* --- TESTIMONIALS (Masonry feel) --- */
+        .testimonials {
+            background-color: #fff;
+        }
+
+        .testi-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .testi-card {
+            background: var(--accent-soft);
+            padding: 40px;
+            border-radius: var(--radius-card);
+        }
+
+        /* Make the middle card stand out (Dynamic) */
+        .testi-card.featured {
+            background: var(--text-accent);
+            color: white;
+            transform: scale(1.05);
+            box-shadow: var(--shadow-card);
+        }
+
+        .testi-card.featured p,
+        .testi-card.featured h4 {
+            color: white;
+        }
+
+        .testi-quote {
+            font-family: var(--font-heading);
+            font-style: italic;
+            font-size: 1.15rem;
+            margin-bottom: 20px;
+        }
+
+        .testi-author {
+            font-weight: 600;
+            font-family: var(--font-body);
+            font-size: 0.9rem;
+        }
+
+        /* --- FOOTER --- */
+        .footer-cta {
+            text-align: center;
+            padding: 100px 20px;
+            background: var(--text-main);
+            color: #fff;
+            border-radius: 60px 60px 0 0;
+        }
+
+        .footer-cta h2 {
+            color: #fff;
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .footer-cta p {
+            color: #aaa;
+            margin-bottom: 40px;
+            font-size: 1.2rem;
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 900px) {
+
+            .hero-grid,
+            .about-grid,
+            .testi-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .hero-image-wrapper {
+                order: -1;
+                width: 80%;
+                margin: 0 auto;
+            }
+
+            .hero-content {
+                text-align: center;
+            }
+
+            .hero-content p {
+                margin: 0 auto 30px auto;
+            }
+
+            .testi-card.featured {
+                transform: scale(1);
+            }
+
+            .section-header {
+                text-align: center;
+                margin: 0 auto 40px auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <div class="container">
+            <div class="logo">Sushma Deepak Naik</div>
+            <a href="#contact" class="nav-cta">Book Discovery Call</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="container hero-grid">
+            <div class="hero-content">
+                <h1>Building capable minds through <span>clarity</span>, <span>structure</span>, and
+                    <span>compassion</span>.
+                </h1>
+                <p>When learning feels overwhelming, structure becomes freedom. I help capable people think clearly, act
+                    consistently, and grow sustainably.</p>
+                <a href="#contact" class="btn">Book My 15-Min Call</a>
+            </div>
+
+            <div class="hero-image-wrapper">
+                <div class="hero-bg-blob"></div>
+                <img src="D:\Work\Advacend\Website Adv\Screenshot_2020-10-20-21-52-44-34~2.jpg"
+                    alt="Sushma Deepak Naik">
+            </div>
+        </div>
+    </section>
+
+    <div class="container creds-bar">
+        <div class="creds-container">
+            <span class="cred-item">M.Sc Science</span>
+            <span class="cred-item">Certified EFT Coach</span>
+            <span class="cred-item">Certified Life Coach</span>
+            <span class="cred-item">20+ Years Experience</span>
+        </div>
+    </div>
+
+    <section class="services">
+        <div class="container">
+            <div class="section-header">
+                <h2>How We Work Together</h2>
+                <p>Three pathways designed to move you from potential to performance.</p>
+            </div>
+
+            <div class="service-grid">
+                <div class="service-card">
+                    <span class="subtitle">For Kids & Teens</span>
+                    <h3>Academic Coaching</h3>
+                    <p>For students struggling to pass or high-performers hitting a plateau.</p>
+                    <ul>
+                        <li>Bridging curriculum gaps (CBSE / ICSE / IB)</li>
+                        <li>Building focus & organization</li>
+                        <li>Moving from anxiety to confidence</li>
+                    </ul>
+                </div>
+
+                <div class="service-card">
+                    <span class="subtitle">For Adults</span>
+                    <h3>Executive Functioning</h3>
+                    <p>Clarity for professionals feeling overwhelmed. Building mental infrastructure.</p>
+                    <ul>
+                        <li>EFT Coaching for regulation</li>
+                        <li>Systematizing decision-making</li>
+                        <li>1-on-1 Life Coaching for balance</li>
+                    </ul>
+                </div>
+
+                <div class="service-card">
+                    <span class="subtitle">For Groups</span>
+                    <h3>Workshops & Speaking</h3>
+                    <p>Group sessions and specialized skills training to unlock creativity.</p>
+                    <ul>
+                        <li>Storytelling Sessions</li>
+                        <li>EFT Masterclasses</li>
+                        <li>Emotional Intelligence Speaking</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="about">
+        <div class="container about-grid">
+            <div class="about-stats">
+                <div class="stat-card" style="margin-top: 40px;">
+                    <h4>1000+</h4>
+                    <span>Students Taught</span>
+                </div>
+                <div class="stat-card">
+                    <h4>20+</h4>
+                    <span>Years Active</span>
+                </div>
+                <div class="stat-card" style="margin-top: 40px; grid-column: span 2;">
+                    <h4>100%</h4>
+                    <span>Commitment to Growth</span>
+                </div>
+            </div>
+
+            <div class="about-text">
+                <h2>Discipline is built, not forced.</h2>
+                <p>I am an educator, curriculum architect, and coach with over two decades of experience. From running a
+                    school for specially-abled children to mentoring high-performing students across CBSE, ICSE, and IB
+                    curriculums, my work is grounded in one belief: <strong>Behavior improves when clarity
+                        improves.</strong></p>
+                <p>I don't offer quick hacks. I offer root-cause analysis and sustainable systems. Whether you are a
+                    student facing a plateau or an adult seeking balance, I provide the psychological safety and
+                    structural tools you need.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="testimonials">
+        <div class="container">
+            <div class="section-header">
+                <h2>The Impact of Clarity</h2>
+            </div>
+            <div class="testi-grid">
+                <div class="testi-card">
+                    <p class="testi-quote">"Sushma helped my son move from barely passing to securing above-average
+                        grades. Her approach to structure changed his attitude."</p>
+                    <p class="testi-author">— Parent of Grade 10 Student</p>
+                </div>
+
+                <div class="testi-card featured">
+                    <p class="testi-quote">"I felt fresh and calm after the EFT session. It made life easier and quicker
+                        as I got the right way to approach a problem and solve it."</p>
+                    <p class="testi-author">— Chinmaya, Student</p>
+                </div>
+
+                <div class="testi-card">
+                    <p class="testi-quote">"I was professionally successful but personally overwhelmed. The coaching
+                        gave me the systems I needed to breathe again."</p>
+                    <p class="testi-author">— Corporate Professional</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer-cta" id="contact">
+        <div class="container">
+            <h2>Start Your Journey.</h2>
+            <p>You don't have to navigate the confusion alone. Let's discuss your goals.</p>
+            <a href="mailto:email@example.com" class="btn" style="background: white; color: var(--text-accent);">Book My
+                15-Min Call</a>
+            <div style="margin-top: 60px; font-size: 0.8rem; opacity: 0.5;">
+                &copy; 2024 Sushma Deepak Naik. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+
+</body>
+
+</html>
